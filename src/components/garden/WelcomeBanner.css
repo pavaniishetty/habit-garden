@@ -1,0 +1,65 @@
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.welcome-banner__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.welcome-banner__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.welcome-banner__date {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.welcome-banner__title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  margin-top: var(--space-1);
+}
+
+.welcome-banner__message {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  max-width: 54ch;
+}
+
+.welcome-banner__actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-6);
+  }
+
+  .welcome-banner__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .welcome-banner__actions,
+  .welcome-banner__actions .btn {
+    width: 100%;
+  }
+}

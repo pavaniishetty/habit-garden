@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" fill="none">
+  <!-- Soft cream & sage backdrop -->
+  <rect width="360" height="280" rx="24" fill="#F3EFE6" />
+  <circle cx="180" cy="142" r="100" fill="#F1F5F0" />
+  <circle cx="268" cy="72" r="24" fill="#FFFFFF" opacity="0.8" />
+
+  <!-- Ground mound -->
+  <path
+    d="M64 218C92 192 134 182 180 182C226 182 268 192 296 218H64Z"
+    fill="#E0EADF"
+  />
+  <path
+    d="M96 218C122 200 150 194 180 194C210 194 238 200 264 218H96Z"
+    fill="#C2D4C0"
+  />
+
+  <!-- Center main plant -->
+  <path d="M180 202V104" stroke="#3C543A" stroke-width="5" stroke-linecap="round" />
+  <path
+    d="M180 132C180 104 205 84 234 84C234 112 211 132 180 132Z"
+    fill="#658862"
+  />
+  <path
+    d="M180 148C180 120 155 100 126 100C126 128 149 148 180 148Z"
+    fill="#83A380"
+  />
+  <path
+    d="M180 108C180 86 196 68 214 64C216 84 200 104 180 108Z"
+    fill="#A1BB9E"
+  />
+
+  <!-- Left sprout -->
+  <path d="M114 206V166" stroke="#51704E" stroke-width="3.5" stroke-linecap="round" />
+  <path
+    d="M114 176C114 162 128 152 142 152C142 166 129 176 114 176Z"
+    fill="#A1BB9E"
+  />
+  <path
+    d="M114 182C114 168 100 158 86 158C86 172 99 182 114 182Z"
+    fill="#658862"
+  />
+
+  <!-- Right sprout -->
+  <path d="M246 206V162" stroke="#51704E" stroke-width="3.5" stroke-linecap="round" />
+  <path
+    d="M246 172C246 158 260 148 274 148C274 162 261 172 246 172Z"
+    fill="#83A380"
+  />
+  <path
+    d="M246 178C246 164 232 154 218 154C218 168 231 178 246 178Z"
+    fill="#C2D4C0"
+  />
+
+  <!-- Subtle floating leaves / sparkles -->
+  <circle cx="96" cy="96" r="5" fill="#C2D4C0" />
+  <circle cx="268" cy="116" r="4" fill="#A1BB9E" />
+  <circle cx="144" cy="68" r="3.5" fill="#83A380" />
+</svg>

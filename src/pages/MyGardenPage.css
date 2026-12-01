@@ -1,0 +1,93 @@
+.garden-page {
+  padding: var(--space-8) 0 var(--space-6);
+}
+
+.garden-page__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.garden-habits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.garden-habits__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.garden-habits__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.garden-habits__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
+
+.garden-habits__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.garden-filter-pill {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.garden-filter-pill:hover {
+  background-color: var(--color-sage-50);
+  border-color: var(--color-sage-200);
+  color: var(--color-sage-700);
+}
+
+.garden-filter-pill--active {
+  background-color: var(--color-sage-500);
+  border-color: var(--color-sage-500);
+  color: var(--color-white);
+}
+
+.garden-filter-pill--active:hover {
+  background-color: var(--color-sage-600);
+  border-color: var(--color-sage-600);
+  color: var(--color-white);
+}
+
+.garden-habits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+@media (max-width: 960px) {
+  .garden-habits__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .garden-page {
+    padding: var(--space-6) 0 var(--space-4);
+  }
+
+  .garden-habits__grid {
+    grid-template-columns: 1fr;
+  }
+}

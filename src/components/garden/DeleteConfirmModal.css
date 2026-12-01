@@ -1,0 +1,32 @@
+.delete-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.delete-confirm__text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.delete-confirm__name {
+  color: var(--color-text-primary);
+}
+
+.delete-confirm__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+@media (max-width: 480px) {
+  .delete-confirm__actions {
+    flex-direction: column-reverse;
+  }
+
+  .delete-confirm__actions .btn {
+    width: 100%;
+  }
+}

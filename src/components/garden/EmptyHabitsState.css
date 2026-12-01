@@ -1,0 +1,39 @@
+.empty-habits {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-6);
+  background-color: var(--color-white);
+  border: 1px dashed var(--color-sage-200);
+  border-radius: var(--radius-xl);
+}
+
+.empty-habits__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-1);
+}
+
+.empty-habits__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.empty-habits__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  max-width: 44ch;
+  line-height: 1.6;
+}
+
+.empty-habits__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
