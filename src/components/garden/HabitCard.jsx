@@ -2,11 +2,21 @@ import Badge from '../common/Badge';
 import Button from '../common/Button';
 import './HabitCard.css';
 
+function formatDays(count) {
+  return `${count} ${count === 1 ? 'day' : 'days'}`;
+}
+
 /**
  * Displays an individual habit with completion toggle, category badge,
- * and edit/delete actions.
+ * streak/consistency stats, and edit/delete actions.
  */
-function HabitCard({ habit, isCompleted, onToggle, onEdit, onDelete }) {
+function HabitCard({ habit, isCompleted, stats, onToggle, onEdit, onDelete }) {
+  const {
+    currentStreak = 0,
+    longestStreak = 0,
+    consistencyPercent = 0,
+  } = stats ?? {};
+
   return (
     <article
       className={`habit-card ${isCompleted ? 'habit-card--completed' : ''}`}
@@ -59,6 +69,38 @@ function HabitCard({ habit, isCompleted, onToggle, onEdit, onDelete }) {
           </p>
         )}
       </div>
+
+      <dl
+        className="habit-card__stats"
+        aria-label={`Streak and consistency for ${habit.name}`}
+      >
+        <div
+          className={`habit-card__stat ${
+            currentStreak > 0 ? 'habit-card__stat--active' : ''
+          }`}
+        >
+          <dt className="habit-card__stat-label">
+            <span aria-hidden="true">🔥</span> Current
+          </dt>
+          <dd className="habit-card__stat-value">
+            {formatDays(currentStreak)}
+          </dd>
+        </div>
+
+        <div className="habit-card__stat">
+          <dt className="habit-card__stat-label">
+            <span aria-hidden="true">🏆</span> Longest
+          </dt>
+          <dd className="habit-card__stat-value">
+            {formatDays(longestStreak)}
+          </dd>
+        </div>
+
+        <div className="habit-card__stat">
+          <dt className="habit-card__stat-label">Consistency</dt>
+          <dd className="habit-card__stat-value">{consistencyPercent}%</dd>
+        </div>
+      </dl>
 
       <footer className="habit-card__footer">
         <Button

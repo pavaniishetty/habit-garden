@@ -12,6 +12,7 @@
 
 .delete-confirm__name {
   color: var(--color-text-primary);
+  overflow-wrap: anywhere;
 }
 
 .delete-confirm__actions {

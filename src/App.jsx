@@ -1,20 +1,14 @@
 import { useState } from 'react';
 import { Footer, Navbar } from './components';
 import { NAV_ITEMS } from './constants/navigation';
-import { HomePage, MyGardenPage, PlaceholderPage } from './pages';
+import {
+  HomePage,
+  MyGardenPage,
+  PlaceholderPage,
+  AnalyticsPage,
+} from './pages';
 
 const PLACEHOLDER_PAGES = {
-  analytics: {
-    title: 'Progress Analytics',
-    badgeLabel: 'Analytics · Coming Next',
-    description:
-      'Track your consistency calmly with weekly summaries, habit completion trends, and gentle reflection insights.',
-    plannedNotes: [
-      'Aggregate daily and weekly completion metrics',
-      'Visualize habit consistency over time',
-      'Surface personal best streaks and focus patterns',
-    ],
-  },
   account: {
     title: 'Account & Sync',
     badgeLabel: 'Authentication · Coming Next',
@@ -38,6 +32,10 @@ function App() {
 
     if (activePage === 'garden') {
       return <MyGardenPage />;
+    }
+
+    if (activePage === 'analytics') {
+      return <AnalyticsPage />;
     }
 
     const pageConfig = PLACEHOLDER_PAGES[activePage];

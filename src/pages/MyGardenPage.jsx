@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  ConsistencyStats,
+  DailyHistoryList,
   DeleteConfirmModal,
   EmptyHabitsState,
   FeedbackBanner,
@@ -7,6 +9,7 @@ import {
   HabitFormModal,
   PageContainer,
   ProgressSummary,
+  WeeklyActivityCalendar,
   WelcomeBanner,
 } from '../components';
 import { HABIT_CATEGORIES, STORAGE_KEYS } from '../constants/habits';
@@ -19,6 +22,7 @@ import {
   loadFromStorage,
   saveToStorage,
 } from '../utils/habitHelpers';
+import { calculateHabitStats } from '../utils/streakHelpers';
 import './MyGardenPage.css';
 
 function loadInitialHabits() {
@@ -37,7 +41,7 @@ function loadInitialCompletions() {
  * Functional habit-tracking dashboard for the My Garden section.
  */
 function MyGardenPage() {
-  const [currentDate] = useState(() => new Date());
+  const [currentDate, setCurrentDate] = useState(() => new Date());
   const [habits, setHabits] = useState(loadInitialHabits);
   const [completionsByDate, setCompletionsByDate] = useState(
     loadInitialCompletions
@@ -71,6 +75,38 @@ function MyGardenPage() {
     return () => window.clearTimeout(timer);
   }, [feedback]);
 
+  // Keep currentDate synced across midnight or greeting transitions while tab stays open
+  useEffect(() => {
+    const syncCurrentDate = () => {
+      const now = new Date();
+      setCurrentDate((prev) => {
+        if (
+          getTodayKey(now) !== getTodayKey(prev) ||
+          getGreeting(now) !== getGreeting(prev)
+        ) {
+          return now;
+        }
+        return prev;
+      });
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        syncCurrentDate();
+      }
+    };
+
+    window.addEventListener('focus', syncCurrentDate);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    const intervalId = window.setInterval(syncCurrentDate, 60 * 1000);
+
+    return () => {
+      window.removeEventListener('focus', syncCurrentDate);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
   const completedIdsSet = useMemo(() => {
     const ids = completionsByDate[todayKey];
     return new Set(Array.isArray(ids) ? ids : []);
@@ -94,6 +130,18 @@ function MyGardenPage() {
     if (selectedCategory === 'All') return habits;
     return habits.filter((habit) => habit.category === selectedCategory);
   }, [habits, selectedCategory]);
+
+  const habitStatsById = useMemo(() => {
+    const statsMap = {};
+    for (const habit of habits) {
+      statsMap[habit.id] = calculateHabitStats(
+        habit,
+        completionsByDate,
+        currentDate
+      );
+    }
+    return statsMap;
+  }, [habits, completionsByDate, currentDate]);
 
   const showFeedback = (type, message) => {
     setFeedback({ type, message });
@@ -170,7 +218,7 @@ function MyGardenPage() {
 
     const nextCompletedForToday = wasCompleted
       ? currentCompleted.filter((id) => id !== habitId)
-      : [...currentCompleted, habitId];
+      : Array.from(new Set([...currentCompleted, habitId]));
 
     const nextCompletions = {
       ...completionsByDate,
@@ -249,6 +297,25 @@ function MyGardenPage() {
           completionPercent={completionPercent}
         />
 
+        <WeeklyActivityCalendar
+          habits={habits}
+          completionsByDate={completionsByDate}
+          currentDate={currentDate}
+        />
+
+        <ConsistencyStats
+          habits={habits}
+          completionsByDate={completionsByDate}
+          habitStatsById={habitStatsById}
+          currentDate={currentDate}
+        />
+
+        <DailyHistoryList
+          habits={habits}
+          completionsByDate={completionsByDate}
+          currentDate={currentDate}
+        />
+
         <section className="garden-habits" aria-labelledby="habits-list-heading">
           <div className="garden-habits__header">
             <div>
@@ -301,6 +368,7 @@ function MyGardenPage() {
                   key={habit.id}
                   habit={habit}
                   isCompleted={completedIdsSet.has(habit.id)}
+                  stats={habitStatsById[habit.id]}
                   onToggle={handleToggleHabit}
                   onEdit={handleOpenEditModal}
                   onDelete={(item) => setDeletingHabit(item)}
